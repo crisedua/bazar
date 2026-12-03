@@ -1,0 +1,276 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+  CalendarDays, ChevronRight, CircleHelp, Gift, LayoutGrid, Map as MapIcon, MapPin, MessageCircle,
+  Search, ShoppingBag, Sparkles, Store, X,
+} from 'lucide-react';
+import MarketMap from './MarketMap.jsx';
+import { categories, vendors, whatsappLink } from './catalogo.js';
+import './styles.css';
+
+const venue = 'Estacionamiento Unimarc Placilla';
+const eventDates = '18 al 24 de diciembre de 2026';
+const organizerWhatsApp = 'https://wa.me/56998441852';
+const categorized = new Map(categories.map(({ id, label }) => [id, label]));
+const numberOfStands = 15;
+const stands = Array.from({ length: numberOfStands }, (_, index) => {
+  const stand = index + 1;
+  return vendors.find(vendor => vendor.stand === stand) ?? { stand };
+}).sort((first, second) => Number(Boolean(second.name)) - Number(Boolean(first.name)));
+const initialCount = 4;
+
+function simplify(value) {
+  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+}
+
+function asset(path) {
+  return `${import.meta.env.BASE_URL}${path}`;
+}
+
+function Brand() {
+  return (
+    <a className="brand" href="#inicio" aria-label="Bazar Navideño, inicio">
+      <img src={asset('assets/bazar.svg')} alt="" width="42" height="42" />
+      <span><strong>Bazar Navideño</strong><small>FUNDADORES DE PLACILLA</small></span>
+    </a>
+  );
+}
+
+function Header() {
+  return (
+    <header className="site-header" id="inicio">
+      <div className="shell nav">
+        <Brand />
+        <nav aria-label="Navegación principal">
+          <a href="#emprendimientos">Emprendimientos</a>
+          <a href="#mapa">Mapa de stands</a>
+          <a className="nav-visit" href="#visita"><MapPin size={16} /> Ubicación</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <>
+      <section className="hero" aria-labelledby="hero-title">
+        <img className="hero-image" src={asset('assets/mercado-verano.webp')} alt="" fetchPriority="high" />
+        <div className="hero-overlay"></div>
+        <div className="shell hero-content">
+          <p className="kicker"><Sparkles size={15} /> NAVIDAD DE VERANO · PLACILLA</p>
+          <h1 id="hero-title">Bazar <em>Navideño</em></h1>
+          <p className="hero-place">Fundadores de Placilla</p>
+          <p className="hero-copy">Encuentra regalos, sabores y creaciones de emprendimientos locales. Explora el bazar antes de tu visita.</p>
+          <div className="hero-actions">
+            <a className="button primary" href="#emprendimientos"><ShoppingBag size={19} /> Explorar emprendimientos</a>
+            <a className="button translucent" href="#mapa"><MapIcon size={19} /> Ver mapa de stands</a>
+          </div>
+        </div>
+        <span className="hero-caption">Imagen referencial</span>
+      </section>
+      <div className="event-strip">
+        <div className="shell event-strip-inner">
+          <a href="#visita"><CalendarDays size={20} /><span>{eventDates}</span></a>
+          <a href="#visita"><MapPin size={20} /><span>{venue}</span></a>
+          <a href="#mapa"><Store size={20} /><span>{numberOfStands} stands numerados</span></a>
+        </div>
+      </div>
+    </>
+  );
+}
+
+function StandCard({ item, onSelect }) {
+  const { stand, name, category, products, image, imageAlt, sample } = item;
+  return (
+    <article className={name ? 'stand-card' : 'stand-card pending-card'}>
+      <div className="card-image">
+        {image ? <img src={asset(image)} alt={imageAlt} loading="lazy" /> : <Store size={37} strokeWidth={1.25} />}
+        <span className="stand-label">Stand {String(stand).padStart(2, '0')}</span>
+      </div>
+      <div className="card-text">
+        <p className="card-category">{categorized.get(category) ?? 'Información pendiente'}</p>
+        <h3>{name ?? `Stand ${stand}`}</h3>
+        <p>{products?.slice(0, 2).join(' · ') ?? 'Productos y contacto por confirmar.'}</p>
+        <button className="card-link" type="button" onClick={() => onSelect(stand)}
+          aria-label={name ? `Ver ficha de ${name}${sample ? ', de ejemplo' : ''}` : `Ver stand ${stand}`}>
+          Ver ficha <ChevronRight size={18} />
+        </button>
+      </div>
+    </article>
+  );
+}
+
+function Catalog({ onSelect }) {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const [expanded, setExpanded] = useState(false);
+  const search = simplify(query.trim());
+  const results = stands.filter(item => (
+    (category === 'all' || item.category === category)
+    && simplify([`stand ${item.stand}`, item.name, categorized.get(item.category), ...(item.products ?? [])].join(' ')).includes(search)
+  ));
+  const showAll = expanded || search || category !== 'all';
+  const shown = showAll ? results : results.slice(0, initialCount);
+
+  return (
+    <section className="catalog shell" id="emprendimientos" aria-labelledby="catalog-title">
+      <div className="catalog-header">
+        <div>
+          <h2 id="catalog-title">Emprendimientos</h2>
+          <p>Descubre qué puedes encontrar en cada stand.</p>
+        </div>
+        <div className="search">
+          <Search size={20} aria-hidden="true" />
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+            placeholder="Buscar productos o stands" aria-label="Buscar productos o stands" />
+        </div>
+      </div>
+      <div className="categories" role="group" aria-label="Categorías">
+        {[{ id: 'all', label: 'Todos' }, ...categories].map(({ id, label }) => (
+          <button key={id} type="button" aria-pressed={id === category}
+            onClick={() => { setCategory(id); setExpanded(false); }}>
+            {id === 'all' && <LayoutGrid size={16} />} {label}
+          </button>
+        ))}
+      </div>
+      {vendors.some(vendor => vendor.sample) && (
+        <p className="sample-note"><CircleHelp size={16} /> Catálogo preliminar con emprendimientos y productos de ejemplo.</p>
+      )}
+      <div aria-live="polite" className="sr-only">{results.length} resultados</div>
+      {shown.length ? (
+        <div className="card-grid">{shown.map(item => <StandCard key={item.stand} item={item} onSelect={onSelect} />)}</div>
+      ) : (
+        <div className="empty">
+          <Search size={28} />
+          <h3>No encontramos resultados</h3>
+          <p>Prueba con otro producto, nombre o número de stand.</p>
+          <button type="button" className="button outlined" onClick={() => { setQuery(''); setCategory('all'); }}>Limpiar filtros</button>
+        </div>
+      )}
+      {!search && category === 'all' && results.length > initialCount && (
+        <div className="more">
+          <button type="button" className="button outlined" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
+            {expanded ? 'Mostrar menos' : `Ver los ${numberOfStands} stands`}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function StandDialog({ item, close, locate }) {
+  const dialog = useRef(null);
+
+  useEffect(() => {
+    const node = dialog.current;
+    node.showModal();
+    return () => node.close();
+  }, []);
+
+  const link = whatsappLink(item.whatsapp, item.name);
+  return (
+    <dialog ref={dialog} className="stand-dialog" aria-labelledby="stand-dialog-title"
+      onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
+      <div className="dialog-inner">
+        <button type="button" className="close-button" aria-label="Cerrar ficha" onClick={close}><X size={24} /></button>
+        {item.image && <img className="dialog-image" src={asset(item.image)} alt={item.imageAlt} />}
+        <div className="dialog-body">
+          <p className="card-category">Stand {item.stand}{item.sample ? ' · Ficha de ejemplo' : ''}</p>
+          <h2 id="stand-dialog-title">{item.name ?? `Stand ${item.stand}`}</h2>
+          <p>{item.description ?? 'El emprendimiento y sus productos están por confirmar.'}</p>
+          {item.products?.length > 0 && (
+            <section className="products" aria-label="Productos">
+              <h3>Productos</h3>
+              <ul>{item.products.map(product => <li key={product}>{product}</li>)}</ul>
+            </section>
+          )}
+          <div className="dialog-actions">
+            {link ? (
+              <a className="button contact" href={link} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={19} /> Escribir por WhatsApp
+              </a>
+            ) : (
+              <p className="contact-pending"><MessageCircle size={18} /> WhatsApp por confirmar</p>
+            )}
+            <button className="button outlined" type="button" onClick={() => locate(item.stand)}>
+              <MapPin size={18} /> Ubicar en el mapa
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
+function Visit() {
+  return (
+    <section className="visit" id="visita" aria-labelledby="visit-title">
+      <div className="shell visit-content">
+        <div className="visit-icon"><MapPin size={30} strokeWidth={1.5} /></div>
+        <div>
+          <h2 id="visit-title">Visita el bazar</h2>
+          <p><strong>{venue}</strong> · Unimarc Curauma</p>
+          <p>Av. Obispo Valdés 1170, Placilla de Peñuelas, Valparaíso.</p>
+          <p className="visit-status">{eventDates} · Horario por confirmar.</p>
+        </div>
+        <div className="visit-actions">
+          <a className="button outlined" href="https://www.google.com/maps/search/?api=1&query=Unimarc+Curauma%2C+Av.+Obispo+Vald%C3%A9s+1170%2C+Valpara%C3%ADso"
+            target="_blank" rel="noopener noreferrer"><MapPin size={18} /> Cómo llegar</a>
+          <a className="button outlined" href={organizerWhatsApp} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={18} /> Contactar a la organización
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function App() {
+  const [selected, setSelected] = useState(null);
+  const [located, setLocated] = useState(null);
+  const openFrom = useRef(null);
+
+  function selectStand(stand) {
+    openFrom.current = document.activeElement;
+    setSelected(stand);
+  }
+
+  function closeStand() {
+    setSelected(null);
+    requestAnimationFrame(() => openFrom.current?.focus());
+  }
+
+  function locateStand(stand) {
+    setSelected(null);
+    setLocated(stand);
+    requestAnimationFrame(() => {
+      const map = document.getElementById('mapa');
+      const standButton = map.querySelector(`[data-stand="${stand}"]`);
+      map.scrollIntoView();
+      standButton?.focus({ preventScroll: true });
+    });
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#emprendimientos">Saltar al catálogo</a>
+      <Header />
+      <main>
+        <Hero />
+        <Catalog onSelect={selectStand} />
+        <MarketMap vendors={vendors} onSelect={selectStand} located={located} />
+        <Visit />
+      </main>
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <Brand />
+          <span><Gift size={17} /> Fundadores de Placilla · 2026</span>
+        </div>
+      </footer>
+      {selected !== null && <StandDialog item={stands.find(item => item.stand === selected)} close={closeStand} locate={locateStand} />}
+    </>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
