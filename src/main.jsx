@@ -66,13 +66,18 @@ function Hero() {
               <a className="button translucent" href="#mapa"><MapIcon size={19} /> Ver mapa de stands</a>
             </div>
           </div>
-          <img className="hero-logo" src={asset('assets/unimarc-logo.webp')} alt="Unimarc" width="512" height="512" />
+          <video className="hero-video" controls playsInline preload="none"
+            poster={asset('assets/bazar-recorrido-portada.webp')}
+            width="1920" height="1080" aria-label="Video del recorrido del Bazar Navideño">
+            <source src={asset('assets/Bazar_Navideno_Recorrido.mp4')} type="video/mp4" />
+            <a href={asset('assets/Bazar_Navideno_Recorrido.mp4')}>Ver video del recorrido</a>
+          </video>
         </div>
       </section>
       <div className="event-strip">
         <div className="shell event-strip-inner">
           <a href="#visita"><CalendarDays size={20} /><span>{eventDates}</span></a>
-          <a href="#visita"><MapPin size={20} /><span>{venue}</span></a>
+          <a href="#visita"><img src={asset('assets/unimarc-logo.webp')} alt="" width="24" height="24" /><span>{venue}</span></a>
           <a href="#mapa"><Store size={20} /><span>{numberOfStands} stands numerados</span></a>
         </div>
       </div>
