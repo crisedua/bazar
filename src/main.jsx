@@ -55,15 +55,18 @@ function Hero() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <div className="shell hero-content">
-          <p className="kicker"><Sparkles size={15} /> NAVIDAD DE VERANO · PLACILLA</p>
-          <h1 id="hero-title">Bazar <em>Navideño</em></h1>
-          <p className="hero-place">Fundadores de Placilla</p>
-          <p className="hero-copy">Encuentra regalos, sabores y creaciones de emprendimientos locales. Explora el bazar antes de tu visita.</p>
-          <div className="hero-actions">
-            <a className="button primary" href="#emprendimientos"><ShoppingBag size={19} /> Explorar emprendimientos</a>
-            <a className="button translucent" href="#mapa"><MapIcon size={19} /> Ver mapa de stands</a>
+        <div className="shell hero-layout">
+          <div className="hero-content">
+            <p className="kicker"><Sparkles size={15} /> NAVIDAD DE VERANO · PLACILLA</p>
+            <h1 id="hero-title">Bazar <em>Navideño</em></h1>
+            <p className="hero-place">Fundadores de Placilla</p>
+            <p className="hero-copy">Encuentra regalos, sabores y creaciones de emprendimientos locales. Explora el bazar antes de tu visita.</p>
+            <div className="hero-actions">
+              <a className="button primary" href="#emprendimientos"><ShoppingBag size={19} /> Explorar emprendimientos</a>
+              <a className="button translucent" href="#mapa"><MapIcon size={19} /> Ver mapa de stands</a>
+            </div>
           </div>
+          <img className="hero-logo" src={asset('assets/unimarc-logo.webp')} alt="Unimarc" width="512" height="512" />
         </div>
       </section>
       <div className="event-strip">
