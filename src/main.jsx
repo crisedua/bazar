@@ -55,8 +55,6 @@ function Hero() {
   return (
     <>
       <section className="hero" aria-labelledby="hero-title">
-        <img className="hero-image" src={asset('assets/mercado-verano.webp')} alt="" fetchPriority="high" />
-        <div className="hero-overlay"></div>
         <div className="shell hero-content">
           <p className="kicker"><Sparkles size={15} /> NAVIDAD DE VERANO · PLACILLA</p>
           <h1 id="hero-title">Bazar <em>Navideño</em></h1>
@@ -67,7 +65,6 @@ function Hero() {
             <a className="button translucent" href="#mapa"><MapIcon size={19} /> Ver mapa de stands</a>
           </div>
         </div>
-        <span className="hero-caption">Imagen referencial</span>
       </section>
       <div className="event-strip">
         <div className="shell event-strip-inner">
