@@ -13,8 +13,9 @@ const eventDates = '18 al 24 de diciembre de 2026';
 const organizerWhatsApp = 'https://wa.me/56998441852';
 const categorized = new Map(categories.map(({ id, label }) => [id, label]));
 const numberOfStands = 15;
-// Primero los emprendimientos, con o sin stand asignado; después los stands aún sin ficha.
-const items = [
+// El catálogo muestra solo emprendimientos. Los stands sin ficha existen para el plano,
+// donde abren una ficha pendiente.
+const profiles = [
   ...vendors,
   ...Array.from({ length: numberOfStands }, (_, index) => ({ id: `stand-${index + 1}`, stand: index + 1 }))
     .filter(({ stand }) => !vendors.some(vendor => vendor.stand === stand)),
@@ -90,17 +91,17 @@ function Hero() {
 function StandCard({ item, onSelect }) {
   const { id, stand, name, category, products, image, imageAlt, sample } = item;
   return (
-    <article className={name ? 'stand-card' : 'stand-card pending-card'}>
+    <article className="stand-card">
       <div className="card-image">
         {image ? <img src={asset(image)} alt={imageAlt} loading="lazy" /> : <Store size={37} strokeWidth={1.25} />}
         {stand && <span className="stand-label">Stand {String(stand).padStart(2, '0')}</span>}
       </div>
       <div className="card-text">
-        <p className="card-category">{categorized.get(category) ?? 'Información pendiente'}</p>
-        <h3>{name ?? `Stand ${stand}`}</h3>
-        <p>{products?.slice(0, 2).join(' · ') ?? 'Productos y contacto por confirmar.'}</p>
+        <p className="card-category">{categorized.get(category)}</p>
+        <h3>{name}</h3>
+        <p>{products.slice(0, 2).join(' · ')}</p>
         <button className="card-link" type="button" onClick={() => onSelect(id)}
-          aria-label={name ? `Ver ficha de ${name}${sample ? ', de ejemplo' : ''}` : `Ver stand ${stand}`}>
+          aria-label={`Ver ficha de ${name}${sample ? ', de ejemplo' : ''}`}>
           Ver ficha <ChevronRight size={18} />
         </button>
       </div>
@@ -113,9 +114,9 @@ function Catalog({ onSelect }) {
   const [category, setCategory] = useState('all');
   const [expanded, setExpanded] = useState(false);
   const search = simplify(query.trim());
-  const results = items.filter(item => (
+  const results = vendors.filter(item => (
     (category === 'all' || item.category === category)
-    && simplify([item.stand && `stand ${item.stand}`, item.name, categorized.get(item.category), ...(item.products ?? [])].filter(Boolean).join(' ')).includes(search)
+    && simplify([item.stand && `stand ${item.stand}`, item.name, categorized.get(item.category), ...item.products].filter(Boolean).join(' ')).includes(search)
   ));
   const showAll = expanded || search || category !== 'all';
   const shown = showAll ? results : results.slice(0, initialCount);
@@ -125,7 +126,7 @@ function Catalog({ onSelect }) {
       <div className="catalog-header">
         <div>
           <h2 id="catalog-title">Emprendimientos</h2>
-          <p>Descubre qué puedes encontrar en cada stand.</p>
+          <p>Descubre qué puedes encontrar en el bazar.</p>
         </div>
         <div className="search">
           <Search size={20} aria-hidden="true" />
@@ -158,7 +159,7 @@ function Catalog({ onSelect }) {
       {!search && category === 'all' && results.length > initialCount && (
         <div className="more">
           <button type="button" className="button outlined" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
-            {expanded ? 'Mostrar menos' : `Ver los ${numberOfStands} stands`}
+            {expanded ? 'Mostrar menos' : `Ver los ${results.length} emprendimientos`}
           </button>
         </div>
       )}
@@ -274,7 +275,7 @@ function App() {
         <Hero />
         <Catalog onSelect={selectItem} />
         <MarketMap vendors={vendors} located={located}
-          onSelect={stand => selectItem(items.find(item => item.stand === stand).id)} />
+          onSelect={stand => selectItem(profiles.find(item => item.stand === stand).id)} />
         <Visit />
       </main>
       <footer className="site-footer">
@@ -283,7 +284,7 @@ function App() {
           <span><Gift size={17} /> Fundadores de Placilla · 2026</span>
         </div>
       </footer>
-      {selected !== null && <StandDialog item={items.find(item => item.id === selected)} close={closeStand} locate={locateStand} />}
+      {selected !== null && <StandDialog item={profiles.find(item => item.id === selected)} close={closeStand} locate={locateStand} />}
     </>
   );
 }
