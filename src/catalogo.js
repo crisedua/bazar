@@ -5,12 +5,14 @@ export const categories = [
   { id: 'bienestar', label: 'Bienestar' },
 ];
 
-// Una ficha por expositor confirmado. `stand` debe coincidir con el número del plano.
+// Una ficha por expositor confirmado, con un `id` único. `stand` es el número del plano,
+// o null mientras no tenga stand asignado.
 // `image` es una ruta dentro de public/ (por ejemplo 'assets/antugustos.webp') o null.
 // `whatsapp` va con código de país y solo si el expositor lo autoriza; `instagram` es el usuario sin @.
 export const vendors = [
   {
-    stand: 1, // Provisorio: reemplazar por el stand asignado en el plano.
+    id: 'antugustos',
+    stand: null,
     name: 'Antugustos',
     category: 'accesorios',
     description: 'Cuero artesanal y sabores para la parrilla. Accesorios de cuero hechos a mano, juegos para la sobremesa y una línea de aliños, con opción de personalizar cada pieza para regalo.',

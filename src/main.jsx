@@ -13,10 +13,12 @@ const eventDates = '18 al 24 de diciembre de 2026';
 const organizerWhatsApp = 'https://wa.me/56998441852';
 const categorized = new Map(categories.map(({ id, label }) => [id, label]));
 const numberOfStands = 15;
-const stands = Array.from({ length: numberOfStands }, (_, index) => {
-  const stand = index + 1;
-  return vendors.find(vendor => vendor.stand === stand) ?? { stand };
-}).sort((first, second) => Number(Boolean(second.name)) - Number(Boolean(first.name)));
+// Primero los emprendimientos, con o sin stand asignado; después los stands aún sin ficha.
+const items = [
+  ...vendors,
+  ...Array.from({ length: numberOfStands }, (_, index) => ({ id: `stand-${index + 1}`, stand: index + 1 }))
+    .filter(({ stand }) => !vendors.some(vendor => vendor.stand === stand)),
+];
 const initialCount = 4;
 
 function simplify(value) {
@@ -86,18 +88,18 @@ function Hero() {
 }
 
 function StandCard({ item, onSelect }) {
-  const { stand, name, category, products, image, imageAlt, sample } = item;
+  const { id, stand, name, category, products, image, imageAlt, sample } = item;
   return (
     <article className={name ? 'stand-card' : 'stand-card pending-card'}>
       <div className="card-image">
         {image ? <img src={asset(image)} alt={imageAlt} loading="lazy" /> : <Store size={37} strokeWidth={1.25} />}
-        <span className="stand-label">Stand {String(stand).padStart(2, '0')}</span>
+        {stand && <span className="stand-label">Stand {String(stand).padStart(2, '0')}</span>}
       </div>
       <div className="card-text">
         <p className="card-category">{categorized.get(category) ?? 'Información pendiente'}</p>
         <h3>{name ?? `Stand ${stand}`}</h3>
         <p>{products?.slice(0, 2).join(' · ') ?? 'Productos y contacto por confirmar.'}</p>
-        <button className="card-link" type="button" onClick={() => onSelect(stand)}
+        <button className="card-link" type="button" onClick={() => onSelect(id)}
           aria-label={name ? `Ver ficha de ${name}${sample ? ', de ejemplo' : ''}` : `Ver stand ${stand}`}>
           Ver ficha <ChevronRight size={18} />
         </button>
@@ -111,9 +113,9 @@ function Catalog({ onSelect }) {
   const [category, setCategory] = useState('all');
   const [expanded, setExpanded] = useState(false);
   const search = simplify(query.trim());
-  const results = stands.filter(item => (
+  const results = items.filter(item => (
     (category === 'all' || item.category === category)
-    && simplify([`stand ${item.stand}`, item.name, categorized.get(item.category), ...(item.products ?? [])].join(' ')).includes(search)
+    && simplify([item.stand && `stand ${item.stand}`, item.name, categorized.get(item.category), ...(item.products ?? [])].filter(Boolean).join(' ')).includes(search)
   ));
   const showAll = expanded || search || category !== 'all';
   const shown = showAll ? results : results.slice(0, initialCount);
@@ -144,7 +146,7 @@ function Catalog({ onSelect }) {
       )}
       <div aria-live="polite" className="sr-only">{results.length} resultados</div>
       {shown.length ? (
-        <div className="card-grid">{shown.map(item => <StandCard key={item.stand} item={item} onSelect={onSelect} />)}</div>
+        <div className="card-grid">{shown.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}</div>
       ) : (
         <div className="empty">
           <Search size={28} />
@@ -181,7 +183,7 @@ function StandDialog({ item, close, locate }) {
         <button type="button" className="close-button" aria-label="Cerrar ficha" onClick={close}><X size={24} /></button>
         {item.image && <img className="dialog-image" src={asset(item.image)} alt={item.imageAlt} />}
         <div className="dialog-body">
-          <p className="card-category">Stand {item.stand}{item.sample ? ' · Ficha de ejemplo' : ''}</p>
+          <p className="card-category">{item.stand ? `Stand ${item.stand}` : categorized.get(item.category)}{item.sample ? ' · Ficha de ejemplo' : ''}</p>
           <h2 id="stand-dialog-title">{item.name ?? `Stand ${item.stand}`}</h2>
           <p>{item.description ?? 'El emprendimiento y sus productos están por confirmar.'}</p>
           {item.products?.length > 0 && (
@@ -203,9 +205,11 @@ function StandDialog({ item, close, locate }) {
                 <Instagram size={18} /> Ver Instagram
               </a>
             )}
-            <button className="button outlined" type="button" onClick={() => locate(item.stand)}>
-              <MapPin size={18} /> Ubicar en el mapa
-            </button>
+            {item.stand && (
+              <button className="button outlined" type="button" onClick={() => locate(item.stand)}>
+                <MapPin size={18} /> Ubicar en el mapa
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -241,9 +245,9 @@ function App() {
   const [located, setLocated] = useState(null);
   const openFrom = useRef(null);
 
-  function selectStand(stand) {
+  function selectItem(id) {
     openFrom.current = document.activeElement;
-    setSelected(stand);
+    setSelected(id);
   }
 
   function closeStand() {
@@ -268,8 +272,9 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Catalog onSelect={selectStand} />
-        <MarketMap vendors={vendors} onSelect={selectStand} located={located} />
+        <Catalog onSelect={selectItem} />
+        <MarketMap vendors={vendors} located={located}
+          onSelect={stand => selectItem(items.find(item => item.stand === stand).id)} />
         <Visit />
       </main>
       <footer className="site-footer">
@@ -278,7 +283,7 @@ function App() {
           <span><Gift size={17} /> Fundadores de Placilla · 2026</span>
         </div>
       </footer>
-      {selected !== null && <StandDialog item={stands.find(item => item.stand === selected)} close={closeStand} locate={locateStand} />}
+      {selected !== null && <StandDialog item={items.find(item => item.id === selected)} close={closeStand} locate={locateStand} />}
     </>
   );
 }

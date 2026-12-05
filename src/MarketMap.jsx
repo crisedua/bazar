@@ -8,7 +8,7 @@ const standPositions = [
 ];
 
 export default function MarketMap({ vendors, onSelect, located }) {
-  const vendorsByStand = new Map(vendors.map((vendor) => [Number(vendor.stand), vendor]));
+  const vendorsByStand = new Map(vendors.filter((vendor) => vendor.stand).map((vendor) => [Number(vendor.stand), vendor]));
 
   return (
     <section className="market-map" id="mapa" aria-labelledby="mapa-titulo">
