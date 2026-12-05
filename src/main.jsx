@@ -89,11 +89,12 @@ function Hero() {
 }
 
 function StandCard({ item, onSelect }) {
-  const { id, stand, name, category, products, image, imageAlt, sample } = item;
+  const { id, stand, name, category, products, photos, sample } = item;
+  const cover = photos?.[0];
   return (
     <article className="stand-card">
       <div className="card-image">
-        {image ? <img src={asset(image)} alt={imageAlt} loading="lazy" /> : <Store size={37} strokeWidth={1.25} />}
+        {cover ? <img src={asset(cover.src)} alt={cover.alt} loading="lazy" /> : <Store size={37} strokeWidth={1.25} />}
         {stand && <span className="stand-label">Stand {String(stand).padStart(2, '0')}</span>}
       </div>
       <div className="card-text">
@@ -167,6 +168,28 @@ function Catalog({ onSelect }) {
   );
 }
 
+function Gallery({ photos }) {
+  const [current, setCurrent] = useState(0);
+  const photo = photos[current];
+  return (
+    <div className="gallery">
+      <img className="gallery-main" src={asset(photo.src)} alt={photo.alt} />
+      {photos.length > 1 && (
+        <ul className="gallery-thumbs" aria-label="Fotos de productos">
+          {photos.map(({ src, alt }, index) => (
+            <li key={src}>
+              <button type="button" aria-current={index === current} onClick={() => setCurrent(index)}
+                aria-label={`Foto ${index + 1} de ${photos.length}: ${alt}`}>
+                <img src={asset(src)} alt="" loading="lazy" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function StandDialog({ item, close, locate }) {
   const dialog = useRef(null);
 
@@ -182,7 +205,7 @@ function StandDialog({ item, close, locate }) {
       onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="dialog-inner">
         <button type="button" className="close-button" aria-label="Cerrar ficha" onClick={close}><X size={24} /></button>
-        {item.image && <img className="dialog-image" src={asset(item.image)} alt={item.imageAlt} />}
+        {item.photos?.length > 0 && <Gallery photos={item.photos} />}
         <div className="dialog-body">
           <p className="card-category">{item.stand ? `Stand ${item.stand}` : categorized.get(item.category)}{item.sample ? ' · Ficha de ejemplo' : ''}</p>
           <h2 id="stand-dialog-title">{item.name ?? `Stand ${item.stand}`}</h2>
