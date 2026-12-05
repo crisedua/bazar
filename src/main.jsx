@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  CalendarDays, ChevronRight, CircleHelp, Gift, LayoutGrid, Map as MapIcon, MapPin, MessageCircle,
+  CalendarDays, ChevronRight, CircleHelp, Gift, Instagram, LayoutGrid, Map as MapIcon, MapPin, MessageCircle,
   Search, ShoppingBag, Sparkles, Store, X,
 } from 'lucide-react';
 import MarketMap from './MarketMap.jsx';
@@ -197,6 +197,11 @@ function StandDialog({ item, close, locate }) {
               </a>
             ) : (
               <p className="contact-pending"><MessageCircle size={18} /> WhatsApp por confirmar</p>
+            )}
+            {item.instagram && (
+              <a className="button outlined" href={`https://www.instagram.com/${item.instagram}/`} target="_blank" rel="noopener noreferrer">
+                <Instagram size={18} /> Ver Instagram
+              </a>
             )}
             <button className="button outlined" type="button" onClick={() => locate(item.stand)}>
               <MapPin size={18} /> Ubicar en el mapa

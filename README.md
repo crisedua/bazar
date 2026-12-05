@@ -13,7 +13,7 @@ npm run dev
 
 ## Actualizar el catálogo
 
-Edita `src/catalogo.js` con el nombre, stand, categoría, descripción y productos de cada expositor confirmado. Guarda las imágenes en `public/assets/` y registra la ruta relativa `assets/nombre.webp` con su texto alternativo. Elimina las fichas de ejemplo al incorporar el listado real.
+Edita `src/catalogo.js` y agrega una ficha por expositor confirmado con su nombre, stand, categoría, descripción y productos. Guarda las imágenes en `public/assets/` y registra la ruta relativa `assets/nombre.webp` con su texto alternativo, o deja `image: null` si aún no hay foto. En `instagram` va el usuario sin @ y la ficha muestra un enlace al perfil.
 
 En `whatsapp`, usa el número que el expositor autorice, con código de país. Para un celular chileno el formato es `+56 9 XXXX XXXX`, reemplazando las X por sus dígitos. Cada ficha construye un enlace `wa.me` para su propio destinatario con un saludo prellenado. Deja `null` si el contacto sigue pendiente.
 
