@@ -395,7 +395,7 @@ export const vendors = [
       'Ferretería',
     ],
     photos: [
-      { src: 'assets/speed-and-car/cubrevolantes.webp', alt: 'Puesto con cubrevolantes de colores y accesorios para autos' },
+      { src: 'assets/speed-and-car/cubrevolantes.webp', alt: 'Puesto con cubrevolantes de colores y pisos de goma para autos' },
       { src: 'assets/speed-and-car/stand-accesorios.webp', alt: 'Puesto de Speed and Car con accesorios colgados y una mesa de productos' },
       { src: 'assets/speed-and-car/mesa-accesorios.webp', alt: 'Mesa con accesorios para autos en una exposición al aire libre' },
       { src: 'assets/speed-and-car/stand.webp', alt: 'Toldo de Speed and Car con cubrevolantes y accesorios en exhibición' },
