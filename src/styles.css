@@ -102,7 +102,6 @@ section[id] { scroll-margin-top: 1.5rem; }
 .card-text > p:last-of-type { font-size: .875rem; line-height: 1.4; color: var(--muted); margin-bottom: .9rem; }
 .card-link { display: inline-flex; align-items: center; justify-content: space-between; gap: .3rem; margin-top: auto; padding: .45rem 0; border: 0; background: transparent; color: var(--forest); font-size: .875rem; font-weight: 750; }
 .card-link:hover { color: var(--rust); }
-.more { text-align: center; margin-top: 1.5rem; }
 .empty { text-align: center; padding: 3rem 1rem; margin-top: 1rem; border: 1px dashed #d8d4c9; border-radius: .7rem; }
 .empty h3 { margin: .45rem 0; font-size: 1.6rem; }
 .empty p { margin-bottom: 1rem; color: var(--muted); }

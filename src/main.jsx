@@ -20,7 +20,6 @@ const profiles = [
   ...Array.from({ length: numberOfStands }, (_, index) => ({ id: `stand-${index + 1}`, stand: index + 1 }))
     .filter(({ stand }) => !vendors.some(vendor => vendor.stand === stand)),
 ];
-const initialCount = 4;
 
 function simplify(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -113,14 +112,11 @@ function StandCard({ item, onSelect }) {
 function Catalog({ onSelect }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
-  const [expanded, setExpanded] = useState(false);
   const search = simplify(query.trim());
   const results = vendors.filter(item => (
     (category === 'all' || item.category === category)
     && simplify([item.stand && `stand ${item.stand}`, item.name, categorized.get(item.category), ...item.products].filter(Boolean).join(' ')).includes(search)
   ));
-  const showAll = expanded || search || category !== 'all';
-  const shown = showAll ? results : results.slice(0, initialCount);
 
   return (
     <section className="catalog shell" id="emprendimientos" aria-labelledby="catalog-title">
@@ -138,7 +134,7 @@ function Catalog({ onSelect }) {
       <div className="categories" role="group" aria-label="Categorías">
         {[{ id: 'all', label: 'Todos' }, ...categories].map(({ id, label }) => (
           <button key={id} type="button" aria-pressed={id === category}
-            onClick={() => { setCategory(id); setExpanded(false); }}>
+            onClick={() => setCategory(id)}>
             {id === 'all' && <LayoutGrid size={16} />} {label}
           </button>
         ))}
@@ -147,21 +143,14 @@ function Catalog({ onSelect }) {
         <p className="sample-note"><CircleHelp size={16} /> Catálogo preliminar con emprendimientos y productos de ejemplo.</p>
       )}
       <div aria-live="polite" className="sr-only">{results.length} resultados</div>
-      {shown.length ? (
-        <div className="card-grid">{shown.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}</div>
+      {results.length ? (
+        <div className="card-grid">{results.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}</div>
       ) : (
         <div className="empty">
           <Search size={28} />
           <h3>No encontramos resultados</h3>
           <p>Prueba con otro producto, nombre o número de stand.</p>
           <button type="button" className="button outlined" onClick={() => { setQuery(''); setCategory('all'); }}>Limpiar filtros</button>
-        </div>
-      )}
-      {!search && category === 'all' && results.length > initialCount && (
-        <div className="more">
-          <button type="button" className="button outlined" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
-            {expanded ? 'Mostrar menos' : `Ver los ${results.length} emprendimientos`}
-          </button>
         </div>
       )}
     </section>
