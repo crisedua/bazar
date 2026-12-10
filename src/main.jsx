@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  CalendarDays, ChevronRight, CircleHelp, Gift, Instagram, LayoutGrid, Map as MapIcon, MapPin, MessageCircle,
+  CalendarDays, ChevronDown, ChevronRight, CircleHelp, Gift, Instagram, LayoutGrid, Map as MapIcon, MapPin, MessageCircle,
   Search, ShoppingBag, Sparkles, Store, X,
 } from 'lucide-react';
 import MarketMap from './MarketMap.jsx';
@@ -181,30 +181,60 @@ function Gallery({ photos }) {
 
 function StandDialog({ item, close, locate }) {
   const dialog = useRef(null);
+  const body = useRef(null);
+  const content = useRef(null);
+  const [canScrollDown, setCanScrollDown] = useState(false);
 
   useEffect(() => {
     const node = dialog.current;
+    const viewport = body.current;
+    const updateScrollHint = () => {
+      setCanScrollDown(Math.ceil(viewport.scrollTop + viewport.clientHeight) < viewport.scrollHeight);
+    };
+
     node.showModal();
-    return () => node.close();
+    viewport.addEventListener('scroll', updateScrollHint, { passive: true });
+    const observer = new ResizeObserver(updateScrollHint);
+    observer.observe(viewport);
+    observer.observe(content.current);
+    updateScrollHint();
+
+    return () => {
+      observer.disconnect();
+      viewport.removeEventListener('scroll', updateScrollHint);
+      node.close();
+    };
   }, []);
 
   const link = whatsappLink(item.whatsapp, item.name);
+  const hasPhotos = item.photos?.length > 0;
   return (
     <dialog ref={dialog} className="stand-dialog" aria-labelledby="stand-dialog-title"
       onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
       <div className="dialog-inner">
-        <button type="button" className="close-button" aria-label="Cerrar ficha" onClick={close}><X size={24} /></button>
-        {item.photos?.length > 0 && <Gallery photos={item.photos} />}
-        <div className="dialog-body">
-          <p className="card-category">{item.stand ? `Stand ${item.stand}` : categorized.get(item.category)}{item.sample ? ' · Ficha de ejemplo' : ''}</p>
-          <h2 id="stand-dialog-title">{item.name ?? `Stand ${item.stand}`}</h2>
-          <p>{item.description ?? 'El emprendimiento y sus productos están por confirmar.'}</p>
-          {item.products?.length > 0 && (
-            <section className="products" aria-label="Productos">
-              <h3>Productos</h3>
-              <ul>{item.products.map(product => <li key={product}>{product}</li>)}</ul>
-            </section>
-          )}
+        <header className="dialog-header">
+          <div>
+            <p className="card-category">{item.stand ? `Stand ${item.stand}` : categorized.get(item.category)}{item.sample ? ' · Ficha de ejemplo' : ''}</p>
+            <h2 id="stand-dialog-title">{item.name ?? `Stand ${item.stand}`}</h2>
+          </div>
+          <button type="button" className="close-button" aria-label="Cerrar ficha" onClick={close}><X size={24} /></button>
+        </header>
+        <div className="dialog-body" ref={body} role="region" aria-label="Información del emprendimiento" tabIndex={0}>
+          <div className={hasPhotos ? 'dialog-content with-gallery' : 'dialog-content'} ref={content}>
+            {hasPhotos && <Gallery photos={item.photos} />}
+            <div className="dialog-details">
+              <p>{item.description ?? 'El emprendimiento y sus productos están por confirmar.'}</p>
+              {item.products?.length > 0 && (
+                <section className="products" aria-label="Productos">
+                  <h3>Productos</h3>
+                  <ul>{item.products.map(product => <li key={product}>{product}</li>)}</ul>
+                </section>
+              )}
+            </div>
+          </div>
+        </div>
+        <footer className="dialog-footer">
+          {canScrollDown && <p className="dialog-scroll-hint"><ChevronDown size={16} /> Desplázate para ver más</p>}
           <div className="dialog-actions">
             {link ? (
               <a className="button contact" href={link} target="_blank" rel="noopener noreferrer">
@@ -224,7 +254,7 @@ function StandDialog({ item, close, locate }) {
               </button>
             )}
           </div>
-        </div>
+        </footer>
       </div>
     </dialog>
   );
