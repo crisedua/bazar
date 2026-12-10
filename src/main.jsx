@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   CalendarDays, ChevronDown, ChevronRight, CircleHelp, Gift, Instagram, LayoutGrid, Map as MapIcon, MapPin, MessageCircle,
-  Search, ShoppingBag, Sparkles, Store, X,
+  Play, Search, ShoppingBag, Sparkles, Store, X,
 } from 'lucide-react';
 import MarketMap from './MarketMap.jsx';
 import { categories, vendors, whatsappLink } from './catalogo.js';
@@ -157,14 +157,32 @@ function Catalog({ onSelect }) {
   );
 }
 
-function Gallery({ photos }) {
-  const [current, setCurrent] = useState(0);
+function Gallery({ photos = [], video, name }) {
+  const [current, setCurrent] = useState(video ? null : 0);
   const photo = photos[current];
+  const showingVideo = current === null;
+
   return (
-    <div className="gallery">
-      <img className="gallery-main" src={asset(photo.src)} alt={photo.alt} />
-      {photos.length > 1 && (
-        <ul className="gallery-thumbs" aria-label="Fotos de productos">
+    <div className={video ? 'gallery gallery-with-video' : 'gallery'}>
+      {showingVideo ? (
+        <video className="gallery-main gallery-video" controls playsInline preload="none"
+          poster={asset(video.poster)} aria-label={`Video de ${name}`}>
+          <source src={asset(video.src)} type="video/mp4" />
+          <a href={asset(video.src)}>Ver video de {name}</a>
+        </video>
+      ) : (
+        <img className="gallery-main" src={asset(photo.src)} alt={photo.alt} />
+      )}
+      {(photos.length > 1 || (video && photos.length > 0)) && (
+        <ul className="gallery-thumbs" aria-label={video ? 'Video y fotos de productos' : 'Fotos de productos'}>
+          {video && (
+            <li>
+              <button className="gallery-video-toggle" type="button" aria-current={showingVideo}
+                onClick={() => setCurrent(null)}>
+                <Play size={17} aria-hidden="true" /> Video
+              </button>
+            </li>
+          )}
           {photos.map(({ src, alt }, index) => (
             <li key={src}>
               <button type="button" aria-current={index === current} onClick={() => setCurrent(index)}
@@ -207,7 +225,7 @@ function StandDialog({ item, close, locate }) {
   }, []);
 
   const link = whatsappLink(item.whatsapp, item.name);
-  const hasPhotos = item.photos?.length > 0;
+  const hasGallery = Boolean(item.video || item.photos?.length);
   return (
     <dialog ref={dialog} className="stand-dialog" aria-labelledby="stand-dialog-title"
       onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
@@ -220,8 +238,8 @@ function StandDialog({ item, close, locate }) {
           <button type="button" className="close-button" aria-label="Cerrar ficha" onClick={close}><X size={24} /></button>
         </header>
         <div className="dialog-body" ref={body} role="region" aria-label="Información del emprendimiento" tabIndex={0}>
-          <div className={hasPhotos ? 'dialog-content with-gallery' : 'dialog-content'} ref={content}>
-            {hasPhotos && <Gallery photos={item.photos} />}
+          <div className={hasGallery ? 'dialog-content with-gallery' : 'dialog-content'} ref={content}>
+            {hasGallery && <Gallery photos={item.photos} video={item.video} name={item.name} />}
             <div className="dialog-details">
               <p>{item.description ?? 'El emprendimiento y sus productos están por confirmar.'}</p>
               {item.products?.length > 0 && (

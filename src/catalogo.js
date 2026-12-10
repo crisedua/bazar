@@ -12,6 +12,7 @@ export const categories = [
 // `stand` es el número del plano, o null mientras no tenga stand asignado.
 // `photos` es la galería de la ficha: rutas dentro de public/ con su texto alternativo.
 // La primera foto es la portada de la tarjeta. Usa [] si aún no hay fotos.
+// `video` es opcional: rutas del MP4 y su portada dentro de public/.
 // `whatsapp` va solo si el expositor lo autoriza: el número con código de país,
 // o su enlace https://wa.me/... completo. `instagram` es el usuario sin @.
 export const vendors = [
@@ -19,6 +20,10 @@ export const vendors = [
     id: 'antugustos',
     stand: null,
     name: 'Antugustos',
+    video: {
+      src: 'assets/antugustos/antugustos.mp4',
+      poster: 'assets/antugustos/video-portada.webp',
+    },
     category: 'accesorios',
     description: 'Cuero artesanal y sabores para la parrilla. Accesorios de cuero hechos a mano, juegos para la sobremesa y una línea de aliños, con opción de personalizar cada pieza para regalo.',
     products: [
