@@ -42,7 +42,7 @@ export const vendors = [
       { src: 'assets/antugustos/llaveros.webp', alt: 'Llaveros y portaencendedor de cuero dorado' },
       { src: 'assets/antugustos/portaencendedor.webp', alt: 'Portaencendedor de cuero rojo con remaches' },
     ],
-    whatsapp: null,
+    whatsapp: '+56978967205',
     instagram: 'antugustos',
   },
   {
@@ -64,7 +64,7 @@ export const vendors = [
       { src: 'assets/clauropita/stand-navideno.webp', alt: 'Puesto con chalecos, poleras y trajes navideños' },
       { src: 'assets/clauropita/tienda.webp', alt: 'Pasillo de la tienda con percheros de ropa americana a ambos lados' },
     ],
-    whatsapp: null,
+    whatsapp: '+56979340680',
     instagram: 'ventas_clauropita_americana',
   },
   {
@@ -108,7 +108,7 @@ export const vendors = [
       { src: 'assets/jardin-de-la-yayi/pesebres-colgantes.webp', alt: 'Cuatro pesebres en esferas y gotas de vidrio sobre soportes de metal' },
       { src: 'assets/jardin-de-la-yayi/figuras-decorativas.webp', alt: 'Figuras de elefantes y gatos decorados en una repisa de madera con adornos navideños' },
     ],
-    whatsapp: null,
+    whatsapp: '+56995557545',
     instagram: 'eljardindelayayi',
   },
   {
@@ -125,7 +125,7 @@ export const vendors = [
     photos: [
       { src: 'assets/jardin-del-vino/pendon.webp', alt: 'Pendón de El Jardín del Vino con una copa de vino tinto rodeada de flores y hojas' },
     ],
-    whatsapp: null,
+    whatsapp: '+56957115911',
     instagram: 'el_jardindelvino',
   },
   {
@@ -144,7 +144,7 @@ export const vendors = [
       { src: 'assets/esencias-del-bosque/mesa-de-productos.webp', alt: 'Mesa con cajas de difusores, frascos y una bandeja con muestras' },
       { src: 'assets/esencias-del-bosque/stand.webp', alt: 'Puesto de Esencias del Bosque con difusores y aromatizantes sobre un mantel negro' },
     ],
-    whatsapp: null,
+    whatsapp: '+56957238757',
     instagram: 'esenciasdelbosquec',
   },
   {
@@ -171,7 +171,7 @@ export const vendors = [
       { src: 'assets/glow-up/perfume-de-cartera.webp', alt: 'Dos perfumes de cartera rojos con gancho para colgar' },
       { src: 'assets/glow-up/petalos-de-jabon.webp', alt: 'Tres cajitas de pétalos de jabón con ilustraciones' },
     ],
-    whatsapp: null,
+    whatsapp: '+56954186918',
     instagram: 'glow_up.chile',
   },
   {
@@ -191,7 +191,7 @@ export const vendors = [
       { src: 'assets/joyeria-vyv/anillo-solitario.webp', alt: 'Anillo solitario con piedra brillante puesto en una mano' },
       { src: 'assets/joyeria-vyv/anillo-corazon.webp', alt: 'Anillo con piedra rosada en forma de corazón dentro de su cajita' },
     ],
-    whatsapp: null,
+    whatsapp: '+56990061346',
     instagram: 'joyeriastorevyv',
   },
   {
@@ -214,7 +214,7 @@ export const vendors = [
       { src: 'assets/la-sra-potts/te-en-hoja.webp', alt: 'Bolsas de té en hoja, mate y café de Tetería Sensorial' },
       { src: 'assets/la-sra-potts/cafe-saborizado.webp', alt: 'Frascos de café instantáneo saborizado de distintas variedades' },
     ],
-    whatsapp: null,
+    whatsapp: '+56938939093',
     instagram: 'la_sra_potts',
   },
   {
@@ -237,7 +237,7 @@ export const vendors = [
       { src: 'assets/la-tableria/tabla-con-herradura.webp', alt: 'Tabla de madera nativa con corteza y una herradura de fierro como asa' },
       { src: 'assets/la-tableria/mesa-industrial.webp', alt: 'Mesa de madera nativa con base de fierro negro en forma de X, estilo industrial' },
     ],
-    whatsapp: null,
+    whatsapp: '+56939677916',
     instagram: '_latableria',
   },
   {
@@ -277,7 +277,7 @@ export const vendors = [
       { src: 'assets/mandalas-millaray/piramide-de-orgon.webp', alt: 'Pirámide de orgón con piedras de colores y espiral de cobre en la palma de una mano' },
       { src: 'assets/mandalas-millaray/mariposas-y-colibries.webp', alt: 'Mariposas y colibríes pintados a mano en colores vivos sobre una mesa de trabajo' },
     ],
-    whatsapp: null,
+    whatsapp: '+56971367158',
     instagram: 'mandalasmillaray',
   },
   {
@@ -301,7 +301,7 @@ export const vendors = [
       { src: 'assets/midnight/aros-flor-burdeo.webp', alt: 'Aros de flor color burdeo con centro amarillo sobre una tela clara' },
       { src: 'assets/midnight/aros-circulos.webp', alt: 'Aros de dos círculos en tonos lilas sobre una bandeja con forma de pluma' },
     ],
-    whatsapp: null,
+    whatsapp: '+56961530951',
     instagram: 'midnightaritos',
   },
   {
@@ -341,7 +341,7 @@ export const vendors = [
     photos: [
       { src: 'assets/monarca/polera-y-cartera.webp', alt: 'Polera negra con un gallo multicolor y cartera fucsia con el mismo estilo' },
     ],
-    whatsapp: null,
+    whatsapp: '+56981478223',
     instagram: 'monarca3222',
   },
   {
@@ -408,7 +408,7 @@ export const vendors = [
       { src: 'assets/speed-and-car/mesa-accesorios.webp', alt: 'Mesa con accesorios para autos en una exposición al aire libre' },
       { src: 'assets/speed-and-car/stand.webp', alt: 'Toldo de Speed and Car con cubrevolantes y accesorios en exhibición' },
     ],
-    whatsapp: null,
+    whatsapp: '+56981867546',
     instagram: 'speed_and_car',
   },
   {
@@ -430,7 +430,7 @@ export const vendors = [
       { src: 'assets/splen-doree/gorras.webp', alt: 'Dos gorras pañuelo, una animal print y otra con diseño paisley' },
       { src: 'assets/splen-doree/stand-playa.webp', alt: 'Puesto de Splen Dorée en la costanera con sombreros y collares' },
     ],
-    whatsapp: null,
+    whatsapp: '+56956832389',
     instagram: 'splen_doree',
   },
   {
@@ -454,7 +454,7 @@ export const vendors = [
       { src: 'assets/sunmania/charm-portalentes.webp', alt: 'Charm portalentes animal print con cordón, sujetando unos lentes' },
       { src: 'assets/sunmania/letrero-neon.webp', alt: 'Letrero de neón de Sun Mania' },
     ],
-    whatsapp: null,
+    whatsapp: '+56967272490',
     instagram: 'sunmania.cl',
   },
 ];
