@@ -8,14 +8,15 @@ export const categories = [
   { id: 'autos', label: 'Autos' },
 ];
 
-// Una ficha por expositor confirmado, con un `id` único, en orden alfabético por nombre.
+// Una ficha por participante confirmado, con un `id` único, en orden alfabético por nombre.
+// `guest: true` muestra la ficha en «También en el bazar».
 // `stand` es el número del plano, o null mientras no tenga stand asignado.
 // `photos` es la galería de la ficha: rutas dentro de public/ con su texto alternativo.
 // La primera foto es la portada de la tarjeta. Usa [] si aún no hay fotos.
 // `video` es opcional: rutas del MP4 y su portada dentro de public/.
 // `whatsapp` va solo si el expositor lo autoriza: el número con código de país,
 // o su enlace https://wa.me/... completo. `instagram` es el usuario sin @.
-export const vendors = [
+const participants = [
   {
     id: 'antugustos',
     stand: null,
@@ -311,6 +312,7 @@ export const vendors = [
   },
   {
     id: 'miu-momentos',
+    guest: true,
     stand: null,
     name: 'Miu Momentos',
     category: 'gastronomia',
@@ -377,6 +379,7 @@ export const vendors = [
   },
   {
     id: 'road-house-food',
+    guest: true,
     stand: null,
     name: 'Road House Food',
     category: 'gastronomia',
@@ -394,6 +397,18 @@ export const vendors = [
     ],
     whatsapp: null,
     instagram: 'road.housefood',
+  },
+  {
+    id: 'somos-go-power',
+    guest: true,
+    stand: null,
+    name: 'Somos Go Power',
+    category: 'gastronomia',
+    description: 'Bebidas funcionales de Viña del Mar.',
+    products: [],
+    photos: [],
+    whatsapp: null,
+    instagram: 'somosgopower',
   },
   {
     id: 'speed-and-car',
@@ -463,6 +478,9 @@ export const vendors = [
     instagram: 'sunmania.cl',
   },
 ];
+
+export const vendors = participants.filter(participant => !participant.guest);
+export const guests = participants.filter(participant => participant.guest);
 
 /**
  * Enlace de WhatsApp de un expositor. Acepta un número en formato internacional con código

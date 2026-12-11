@@ -5,7 +5,7 @@ import {
   Play, Search, ShoppingBag, Sparkles, Store, X,
 } from 'lucide-react';
 import MarketMap from './MarketMap.jsx';
-import { categories, vendors, whatsappLink } from './catalogo.js';
+import { categories, guests, vendors, whatsappLink } from './catalogo.js';
 import './styles.css';
 
 const venue = 'Estacionamiento Unimarc Placilla';
@@ -19,6 +19,7 @@ const profiles = [
   ...vendors,
   ...Array.from({ length: numberOfStands }, (_, index) => ({ id: `stand-${index + 1}`, stand: index + 1 }))
     .filter(({ stand }) => !vendors.some(vendor => vendor.stand === stand)),
+  ...guests,
 ];
 
 function simplify(value) {
@@ -45,6 +46,7 @@ function Header() {
         <Brand />
         <nav aria-label="Navegación principal">
           <a href="#emprendimientos">Emprendimientos</a>
+          <a href="#invitados">Invitados</a>
           <a href="#mapa">Mapa de stands</a>
           <a className="nav-visit" href="#visita"><MapPin size={16} /> Ubicación</a>
         </nav>
@@ -88,7 +90,7 @@ function Hero() {
 }
 
 function StandCard({ item, onSelect }) {
-  const { id, stand, name, category, products, photos, sample } = item;
+  const { id, stand, name, category, description, products, photos, sample } = item;
   const cover = photos?.[0];
   return (
     <article className="stand-card">
@@ -99,7 +101,7 @@ function StandCard({ item, onSelect }) {
       <div className="card-text">
         <p className="card-category">{categorized.get(category)}</p>
         <h3>{name}</h3>
-        <p>{products.slice(0, 2).join(' · ')}</p>
+        <p>{products.length ? products.slice(0, 2).join(' · ') : description}</p>
         <button className="card-link" type="button" onClick={() => onSelect(id)}
           aria-label={`Ver ficha de ${name}${sample ? ', de ejemplo' : ''}`}>
           Ver ficha <ChevronRight size={18} />
@@ -153,6 +155,19 @@ function Catalog({ onSelect }) {
           <button type="button" className="button outlined" onClick={() => { setQuery(''); setCategory('all'); }}>Limpiar filtros</button>
         </div>
       )}
+    </section>
+  );
+}
+
+function Guests({ onSelect }) {
+  return (
+    <section className="guest-section" id="invitados" aria-labelledby="guest-title">
+      <div className="shell">
+        <h2 id="guest-title">También en el bazar</h2>
+        <div className="card-grid guest-grid">
+          {guests.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}
+        </div>
+      </div>
     </section>
   );
 }
@@ -258,7 +273,7 @@ function StandDialog({ item, close, locate }) {
               <a className="button contact" href={link} target="_blank" rel="noopener noreferrer">
                 <MessageCircle size={19} /> Escribir por WhatsApp
               </a>
-            ) : (
+            ) : !item.guest && (
               <p className="contact-pending"><MessageCircle size={18} /> WhatsApp por confirmar</p>
             )}
             {item.instagram && (
@@ -334,6 +349,7 @@ function App() {
       <main>
         <Hero />
         <Catalog onSelect={selectItem} />
+        <Guests onSelect={selectItem} />
         <MarketMap vendors={vendors} located={located}
           onSelect={stand => selectItem(profiles.find(item => item.stand === stand).id)} />
         <Visit />
