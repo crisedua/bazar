@@ -45,8 +45,8 @@ function Header() {
       <div className="shell nav">
         <Brand />
         <nav aria-label="Navegación principal">
-          <a href="#emprendimientos">Emprendimientos</a>
           <a href="#invitados">Invitados</a>
+          <a href="#emprendimientos">Emprendimientos</a>
           <a href="#mapa">Mapa de stands</a>
           <a className="nav-visit" href="#visita"><MapPin size={16} /> Ubicación</a>
         </nav>
@@ -348,8 +348,8 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Catalog onSelect={selectItem} />
         <Guests onSelect={selectItem} />
+        <Catalog onSelect={selectItem} />
         <MarketMap vendors={vendors} located={located}
           onSelect={stand => selectItem(profiles.find(item => item.stand === stand).id)} />
         <Visit />
