@@ -45,8 +45,8 @@ function Header() {
       <div className="shell nav">
         <Brand />
         <nav aria-label="Navegación principal">
-          <a href="#invitados">Invitados</a>
           <a href="#emprendimientos">Emprendimientos</a>
+          <a href="#invitados">Invitados</a>
           <a href="#mapa">Mapa de stands</a>
           <a className="nav-visit" href="#visita"><MapPin size={16} /> Ubicación</a>
         </nav>
@@ -119,6 +119,8 @@ function Catalog({ onSelect }) {
     (category === 'all' || item.category === category)
     && simplify([item.stand && `stand ${item.stand}`, item.name, categorized.get(item.category), ...item.products].filter(Boolean).join(' ')).includes(search)
   ));
+  const firstRow = results.slice(0, 2);
+  const moreVendors = results.slice(2);
 
   return (
     <section className="catalog shell" id="emprendimientos" aria-labelledby="catalog-title">
@@ -145,14 +147,24 @@ function Catalog({ onSelect }) {
         <p className="sample-note"><CircleHelp size={16} /> Catálogo preliminar con emprendimientos y productos de ejemplo.</p>
       )}
       <div aria-live="polite" className="sr-only">{results.length} resultados</div>
-      {results.length ? (
-        <div className="card-grid">{results.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}</div>
-      ) : (
-        <div className="empty">
-          <Search size={28} />
-          <h3>No encontramos resultados</h3>
-          <p>Prueba con otro producto, nombre o número de stand.</p>
-          <button type="button" className="button outlined" onClick={() => { setQuery(''); setCategory('all'); }}>Limpiar filtros</button>
+      <div className="catalog-opening">
+        {firstRow.length ? (
+          <div className="card-grid catalog-first-row">
+            {firstRow.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}
+          </div>
+        ) : (
+          <div className="empty">
+            <Search size={28} />
+            <h3>No encontramos resultados</h3>
+            <p>Prueba con otro producto, nombre o número de stand.</p>
+            <button type="button" className="button outlined" onClick={() => { setQuery(''); setCategory('all'); }}>Limpiar filtros</button>
+          </div>
+        )}
+        <Guests onSelect={onSelect} />
+      </div>
+      {moreVendors.length > 0 && (
+        <div className="card-grid">
+          {moreVendors.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}
         </div>
       )}
     </section>
@@ -162,12 +174,20 @@ function Catalog({ onSelect }) {
 function Guests({ onSelect }) {
   return (
     <section className="guest-section" id="invitados" aria-labelledby="guest-title">
-      <div className="shell">
-        <h2 id="guest-title">También en el bazar</h2>
-        <div className="card-grid guest-grid">
-          {guests.map(item => <StandCard key={item.id} item={item} onSelect={onSelect} />)}
-        </div>
-      </div>
+      <h2 id="guest-title">También en el bazar</h2>
+      <ul className="guest-list">
+        {guests.map(({ id, name, photos }) => (
+          <li key={id}>
+            <button className="guest-link" type="button" onClick={() => onSelect(id)} aria-label={`Ver ficha de ${name}`}>
+              <span className="guest-photo" aria-hidden="true">
+                {photos?.[0] ? <img src={asset(photos[0].src)} alt="" loading="lazy" /> : <Store size={22} />}
+              </span>
+              <span className="guest-name">{name}</span>
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -348,7 +368,6 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Guests onSelect={selectItem} />
         <Catalog onSelect={selectItem} />
         <MarketMap vendors={vendors} located={located}
           onSelect={stand => selectItem(profiles.find(item => item.stand === stand).id)} />
