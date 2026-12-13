@@ -63,8 +63,12 @@ const participants = [
       'Edición especial del Cauca, Colombia',
       'Café cultivado por mujeres',
     ],
-    photos: [],
-    whatsapp: null,
+    photos: [
+      { src: 'assets/cafe-paraiso/empaques-cafe-paraiso.webp', alt: 'Cajas y portavasos ilustrados de Café Paraíso' },
+      { src: 'assets/cafe-paraiso/cafe-servido.webp', alt: 'Café servido desde una jarra de vidrio en una taza' },
+      { src: 'assets/cafe-paraiso/tazas-de-cafe.webp', alt: 'Varias tazas de café vistas desde arriba' },
+    ],
+    whatsapp: '+56942477284',
     instagram: 'cafeparaiso3.0',
   },
   {
