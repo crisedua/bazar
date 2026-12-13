@@ -351,7 +351,7 @@ const participants = [
       { src: 'assets/miu-momentos/galletas-de-pascua.webp', alt: 'Galletas decoradas con forma de conejo, zanahoria, pollito y huevo' },
       { src: 'assets/miu-momentos/kit-para-pintar.webp', alt: 'Galletas blancas con forma de conejo, zanahoria y huevo listas para pintar' },
     ],
-    whatsapp: 'https://wa.me/message/GFW4CQIZWZJ5H1',
+    whatsapp: '+56964744701',
     instagram: 'miu_momentos_',
   },
   {
@@ -415,7 +415,7 @@ const participants = [
       { src: 'assets/road-house-food/food-truck.webp', alt: 'Food truck negro de Road House Food con su carta a la vista' },
       { src: 'assets/road-house-food/food-truck-costa.webp', alt: 'Food truck de Road House Food instalado frente al mar' },
     ],
-    whatsapp: null,
+    whatsapp: '+56987834916',
     instagram: 'road.housefood',
   },
   {
