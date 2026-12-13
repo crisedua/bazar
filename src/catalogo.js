@@ -432,7 +432,11 @@ const participants = [
       'Energy Drink',
       'Sport Energy Drink',
     ],
-    photos: [],
+    photos: [
+      { src: 'assets/somos-go-power/cinco-mezclas.webp', alt: 'Cinco bebidas de Somos Go Power en vasos de distintos colores' },
+      { src: 'assets/somos-go-power/bebida-rosada-playa.webp', alt: 'Vaso de bebida rosada de Somos Go Power frente al mar' },
+      { src: 'assets/somos-go-power/bebida-amarilla.webp', alt: 'Vaso de bebida amarilla de Somos Go Power sostenido con una mano' },
+    ],
     whatsapp: '+56982887163',
     instagram: 'somosgopower',
   },
