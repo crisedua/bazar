@@ -22,6 +22,11 @@ const profiles = [
   ...guests,
 ];
 
+// Registra en Google Analytics los contactos que genera cada ficha.
+function track(event, emprendimiento) {
+  if (typeof window.gtag === 'function') window.gtag('event', event, { emprendimiento });
+}
+
 function simplify(value) {
   return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 }
@@ -290,14 +295,16 @@ function StandDialog({ item, close, locate }) {
           {canScrollDown && <p className="dialog-scroll-hint"><ChevronDown size={16} /> Desplázate para ver más</p>}
           <div className="dialog-actions">
             {link ? (
-              <a className="button contact" href={link} target="_blank" rel="noopener noreferrer">
+              <a className="button contact" href={link} target="_blank" rel="noopener noreferrer"
+                onClick={() => track('clic_whatsapp', item.name ?? `Stand ${item.stand}`)}>
                 <MessageCircle size={19} /> Escribir por WhatsApp
               </a>
             ) : !item.guest && (
               <p className="contact-pending"><MessageCircle size={18} /> WhatsApp por confirmar</p>
             )}
             {item.instagram && (
-              <a className="button outlined" href={`https://www.instagram.com/${item.instagram}/`} target="_blank" rel="noopener noreferrer">
+              <a className="button outlined" href={`https://www.instagram.com/${item.instagram}/`} target="_blank" rel="noopener noreferrer"
+                onClick={() => track('clic_instagram', item.name)}>
                 <Instagram size={18} /> Ver Instagram
               </a>
             )}
@@ -327,7 +334,8 @@ function Visit() {
         <div className="visit-actions">
           <a className="button outlined" href="https://www.google.com/maps/search/?api=1&query=Unimarc+Curauma%2C+Av.+Obispo+Vald%C3%A9s+1170%2C+Valpara%C3%ADso"
             target="_blank" rel="noopener noreferrer"><MapPin size={18} /> Cómo llegar</a>
-          <a className="button outlined" href={organizerWhatsApp} target="_blank" rel="noopener noreferrer">
+          <a className="button outlined" href={organizerWhatsApp} target="_blank" rel="noopener noreferrer"
+            onClick={() => track('clic_whatsapp', 'Organización')}>
             <MessageCircle size={18} /> Contactar a la organización
           </a>
         </div>
@@ -343,6 +351,8 @@ function App() {
 
   function selectItem(id) {
     openFrom.current = document.activeElement;
+    const opened = profiles.find(item => item.id === id);
+    track('ver_ficha', opened?.name ?? `Stand ${opened?.stand}`);
     setSelected(id);
   }
 
