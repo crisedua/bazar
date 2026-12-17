@@ -85,9 +85,9 @@ function Hero() {
       </section>
       <div className="event-strip">
         <div className="shell event-strip-inner">
-          <a href="#visita"><CalendarDays size={20} /><span>{eventDates}</span></a>
-          <a href="#visita"><img src={asset('assets/unimarc-logo.webp')} alt="" width="24" height="24" /><span>{venue}</span></a>
-          <a href="#mapa"><Store size={20} /><span>{numberOfStands} stands numerados</span></a>
+          <a href="#visita"><CalendarDays size={26} /><span>{eventDates}</span></a>
+          <a href="#visita"><img src={asset('assets/unimarc-logo.webp')} alt="" width="30" height="30" /><span>{venue}</span></a>
+          <a href="#mapa"><Store size={26} /><span>{numberOfStands} stands numerados</span></a>
         </div>
       </div>
     </>
