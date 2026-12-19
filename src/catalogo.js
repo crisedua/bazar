@@ -52,26 +52,6 @@ const participants = [
     instagram: 'antugustos',
   },
   {
-    id: 'cafe-paraiso',
-    guest: true,
-    stand: null,
-    name: 'Café Paraíso',
-    category: 'gastronomia',
-    description: 'Café de especialidad de Valparaíso, con local propio en camino. Traen una edición especial del Cauca, Colombia, cultivada por mujeres.',
-    products: [
-      'Café de especialidad',
-      'Edición especial del Cauca, Colombia',
-      'Café cultivado por mujeres',
-    ],
-    photos: [
-      { src: 'assets/cafe-paraiso/empaques-cafe-paraiso.webp', alt: 'Cajas y portavasos ilustrados de Café Paraíso' },
-      { src: 'assets/cafe-paraiso/cafe-servido.webp', alt: 'Café servido desde una jarra de vidrio en una taza' },
-      { src: 'assets/cafe-paraiso/tazas-de-cafe.webp', alt: 'Varias tazas de café vistas desde arriba' },
-    ],
-    whatsapp: '+56942477284',
-    instagram: 'cafeparaiso3.0',
-  },
-  {
     id: 'clauropita',
     stand: null,
     name: 'Clau Ropa Americana',
